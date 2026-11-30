@@ -1,0 +1,2 @@
+int leituraTabuleiros();
+void atualizarTabuleiroVisivel();

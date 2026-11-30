@@ -1,7 +1,8 @@
 #include <iostream>
-#include <fstream>
 #include <string>
+#include "leituraAtualizacaoTabuleiros.hpp"
 #include "jogo.hpp"
+#include "menu.hpp"
 
 using namespace std;
 
@@ -9,79 +10,49 @@ void jogoInicio () {
     leituraTabuleiros();
 }
 
-int leituraTabuleiros(){
+//Implementação da lógica das rodadas do jogo
+/*Esta função deve imprimir o tabuleiro, realizar as ações do jogador, chamando as funções 
+de checagem de resultado e de atualização os tabuleiros*/  
+void rodada(char tabuleiroSecreto[5][5], char tabuleiroVisivel[5][5]) {
     
-    /*Declara as variáveis para as matrizes dos tabuleiros e para o contador i
-    que ajudará na contagem das linhas*/
-    char tabuleiroSecreto[5][5];
-    char tabuleiroVisivel[5][5];
-    int i = 0;
+    int lin;
+    int col;
+    for (int i = 0; i < 5; i++) {
+        for (int j = 0; j < 5; j++) {
+            cout << tabuleiroVisivel[i][j] << " ";
+        }
+        cout << endl;
+    }
+    cout << endl;
+    cout << "Digite a linha e a coluna que deseja revelar (1-5): ";
+    cin >> lin >> col;
     
-    //Leitura do arquivo do tabuleiro secreto
-    ifstream arquivoSecreto ("tabuleiroSecreto.txt");
-  
-    //Confere se o arquivo que será lido conseguiu ser aberto
-    if (!arquivoSecreto.is_open()) {
-        cout << "Nao foi possivel abrir o arquivo.\n";
-        return 1;
-    }
-
-    string linhaSecreta;
-
-    /*Faz a leitura de cada uma das linhas do arquivo e vai passando seus
-     caracteres para a construção da matriz secreta*/
-    while (getline(arquivoSecreto, linhaSecreta) && i < 5)
-    { 
-          int col = 0;
-
-          for (int j = 0; j < linhaSecreta.size() && col < 5; j++)
-          {
-            if (linhaSecreta [j] != ' ' ){
-                tabuleiroSecreto[i][col] = linhaSecreta[j];
-                col++;
-            }             
-          } 
-          i++;          
-    }
-
-    arquivoSecreto.close();
-
-
-    //Leitura arquivo do tabuleiro visivel
-    ifstream arquivoVisivel ("tabuleiroVisivel.txt");
-  
-    //Confere se o arquivo que será lido conseguiu ser aberto
-    if (!arquivoVisivel.is_open()) {
-        cout << "Nao foi possivel abrir o arquivo.\n";
-        return 1;
-    }
-
-    string linhaVisivel;
-    i = 0;
-
-    /*Faz a leitura de cada uma das linhas do arquivo e vai passando seus
-     caracteres para a construção da matriz secreta*/
-    while (getline(arquivoVisivel, linhaVisivel) && i < 5)
-    { 
-          int col = 0;
-
-          for (int j = 0; j < linhaVisivel.size() && col < 5; j++)
-          {
-            if (linhaVisivel [j] != ' ' ){
-                tabuleiroVisivel[i][col] = linhaVisivel[j];
-                col++;
-            }             
-          } 
-          i++;          
-    }
-
-    arquivoVisivel.close();
-
-    return 0;
-      
+    checagem (tabuleiroSecreto, tabuleiroVisivel, lin, col);
 }
 
+void checagem (char tabuleiroSecreto[5][5], char tabuleiroVisivel[5][5], int lin, int col) {
+    
+    char Opcaoderrota;
+    if (tabuleiroSecreto[lin-1][col-1] == 'B') {
+        atualizarTabuleiroVisivel();
+        cout << "Você acertou uma bomba!" << endl;
+        cout << "Você perdeu!" << endl << endl;
+        cout << "Digite 1 para jogar novamente" << endl;
+        cout << "Digite qualquer outra tecla para voltar ao menu principal" << endl;
+        cin >> Opcaoderrota;
 
+        switch (Opcaoderrota) {
+            case '1':
+                jogoInicio();
+                break;
 
-
+            default:
+                Menu();
+                break;
+        }
+    } 
+    else {
+        atualizarTabuleiroVisivel();
+    }
+}
 

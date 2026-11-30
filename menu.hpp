@@ -1,8 +1,8 @@
 void Menu();
-void SelecaoMenu();
-void OpcaoMenuSelecionada();
+void selecaoMenu();
+void opcaoMenuSelecionada(char OpcaoM);
 void Ajuda();
-void OpcaoAjudaSelecionada();
-void SelecaoAjuda();
-void ImprimeComoFunciona();
-void ImprimeComoJogar();
+void opcaoAjudaSelecionada(char OpcaoA);
+void selecaoAjuda();
+void imprimeComoFunciona();
+void imprimeComoJogar();

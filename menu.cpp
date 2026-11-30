@@ -1,5 +1,6 @@
 #include <iostream>
 #include <cstdlib>
+#include "jogo.hpp"
 #include "menu.hpp"
 
 using namespace std;
@@ -10,16 +11,16 @@ void Menu(){
     <<"Digite '0' para ajuda\n"
     <<"Digite '1' para o jogo em tabuleiro.txt\n"
     <<"Digite '2' para configurar e gerar um novo jogo\n";
-    SelecaoMenu();
+    selecaoMenu();
 }
 
-void OpcaoMenuSelecionada(char opcaoM){
+void opcaoMenuSelecionada(char opcaoM){
     switch (opcaoM){
         case('0'):
             Ajuda();
             break;
         case('1'):
-            //iniciar jogo
+            jogoInicio();
             break;
         default:
             //seletor dificuldade+edição txt+iniciar jogo
@@ -27,7 +28,7 @@ void OpcaoMenuSelecionada(char opcaoM){
     }
 }
 
-void SelecaoMenu(){
+void selecaoMenu(){
     char opcaoM;
     do{
         cout<<"Escolha uma opção válida:\n";
@@ -35,7 +36,7 @@ void SelecaoMenu(){
         cout<<"\n";
     }
     while('0'>opcaoM||opcaoM>'2');
-    OpcaoMenuSelecionada(opcaoM);
+    opcaoMenuSelecionada(opcaoM);
 }
 
 void Ajuda(){
@@ -44,29 +45,29 @@ void Ajuda(){
     <<"0- Como Funciona o Campo Minado?\n"
     <<"1- Como Jogar?\n"
     <<"Digite qualquer outra coisa para sair da ajuda!\n";
-    SelecaoAjuda();
+    selecaoAjuda();
 }
 
-void OpcaoAjudaSelecionada(char opcaoA){
+void opcaoAjudaSelecionada(char opcaoA){
     switch (opcaoA) {
         case('0'):
-            ImprimeComoFunciona();
+            imprimeComoFunciona();
             break;
         case('1'):
-            ImprimeComoJogar();
+            imprimeComoJogar();
             break;
         default:
             Menu();
     }
 }
 
-void SelecaoAjuda(){
+void selecaoAjuda(){
     char opcaoA;
     cin>>opcaoA;
-    OpcaoAjudaSelecionada(opcaoA);
+    opcaoAjudaSelecionada(opcaoA);
 }
 
-void ImprimeComoFunciona(){
+void imprimeComoFunciona(){
     system("clear");
     cout<<"\nESSA TELA VAI PERSISTIR POR 50s\n"
     <<"\nCOMO FUNCIONA O CAMPO MINADO?\n\n"
@@ -85,7 +86,7 @@ void ImprimeComoFunciona(){
     Ajuda();
 }
 
-void ImprimeComoJogar(){
+void imprimeComoJogar(){
     system("clear");
     cout<<"\nESSA TELA VAI PERSISTIR POR 50s\n"
     <<"\nCOMO JOGAR:\n\n"

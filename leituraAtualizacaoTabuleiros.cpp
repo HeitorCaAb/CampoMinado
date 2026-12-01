@@ -2,6 +2,7 @@
 #include <fstream>
 #include <string>
 #include "jogo.hpp"
+#include "leituraAtualizacaoTabuleiros.hpp"
 
 using namespace std;
 
@@ -73,9 +74,15 @@ int leituraTabuleiros(){
 
     arquivoVisivel.close();
 
+    //envia os tabuleiros para a função rodada, que irá realizar o jogo
     rodada(tabuleiroSecreto, tabuleiroVisivel);
 
 
     return 0;
       
+}
+
+void atualizarTabuleiroVisivel(char tabuleiroSecreto[5][5], char tabuleiroVisivel[5][5],
+int lin, int col) {
+    
 }

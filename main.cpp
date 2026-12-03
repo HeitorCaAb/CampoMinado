@@ -1,6 +1,5 @@
 #include "menu.hpp"
-
-using namespace std;
+#include "menu.cpp"
 
 int main () {
     Menu();

@@ -2,6 +2,10 @@
 #include <cstdlib>
 #include "jogo.hpp"
 #include "menu.hpp"
+#include "campoAleatorio.hpp"
+#include "campoAleatorio.cpp"
+#include "jogo.hpp"
+#include "jogo.cpp"
 
 using namespace std;
 
@@ -10,7 +14,8 @@ void Menu(){
     cout<<"\nCAMPO MINADO\n\n"
     <<"Digite '0' para ajuda\n"
     <<"Digite '1' para o jogo em tabuleiro.txt\n"
-    <<"Digite '2' para configurar e gerar um novo jogo\n";
+    <<"Digite '2' para selecionar a dificuldade e gerar um novo jogo\n"
+    <<"Digite '3' para encerrar o programa\n";
     selecaoMenu();
 }
 
@@ -22,9 +27,11 @@ void opcaoMenuSelecionada(char opcaoM){
         case('1'):
             jogoInicio();
             break;
-        default:
-            //seletor dificuldade+edição txt+iniciar jogo
+        case('2'):
+            MenuSelecaoDificuldade();
             break;
+        default:
+            exit(0);
     }
 }
 
@@ -35,7 +42,7 @@ void selecaoMenu(){
         cin>>opcaoM;
         cout<<"\n";
     }
-    while('0'>opcaoM||opcaoM>'2');
+    while('0'>opcaoM||opcaoM>'3');
     opcaoMenuSelecionada(opcaoM);
 }
 

@@ -1,0 +1,80 @@
+#include "campoAleatorio.hpp"
+#include "jogo.hpp"
+#include <cstdlib>
+#include <iostream>
+#include <fstream>
+#include <ctime>
+
+using namespace std;
+
+void ApagaConteudoTXT(){
+    ofstream file("tabuleiroSecreto.txt");
+    if (!file.is_open()){
+            cout<<"falha na abertura do arquivo!";
+            exit(1);
+        }
+    file<<"";
+    file.close();
+}
+
+void GeraCampo(int tamanho,int chanceSeguro){
+    ofstream file("tabuleiroSecreto.txt");
+        if (!file.is_open()){
+            cout<<"falha na abertura do arquivo!";
+            exit(1);
+        }
+        srand(time(nullptr));
+            for(int i=0;i<tamanho;i++){
+                for(int j=0;j<tamanho;j++){
+                    if(rand()%101>chanceSeguro){
+                        file.put('B');file.put(' ');
+                    }
+                    else{
+                        file.put('.');file.put(' ');
+                    }
+        }
+    file<<endl;
+    }
+file.close();
+    jogoInicio();
+}
+
+int ProcessoTamanho(int dificuldade){
+    int tamanhoProcessado=0;
+    tamanhoProcessado=(dificuldade*2)+3;
+    return tamanhoProcessado;
+}
+
+int ProcessoChanceSeguro(int dificuldade){
+    //porcentagem de casas seguras
+    int chanceProcessada=0;
+    chanceProcessada=(80-dificuldade);
+    return chanceProcessada;
+}
+
+void ProcessamentoDificuldade(int dificuldade){
+    int numProcessadoTamanho=0;
+    int numProcessadoChanceSeguro=0;
+    numProcessadoTamanho=ProcessoTamanho(dificuldade);
+    numProcessadoChanceSeguro=ProcessoChanceSeguro(dificuldade);
+    GeraCampo(numProcessadoTamanho,numProcessadoChanceSeguro);
+}
+
+void SelecaoDificuldade(){
+    int opcaoD;
+    do{
+        cout<<"Escolha uma dificuldade válida:\n";
+        cin>>opcaoD;
+        cout<<"\n";
+    }
+    while(opcaoD<1||opcaoD>10);
+    ApagaConteudoTXT();
+    ProcessamentoDificuldade(opcaoD);
+}
+
+void MenuSelecaoDificuldade(){
+    system("clear");
+    cout<<"NOTA: O CAMPO EM 'tabuleiro.txt' SERA APAGADO\n"
+    <<"Insira a dificuldade desejada: (de 1 a 10)\n";
+    SelecaoDificuldade();
+}

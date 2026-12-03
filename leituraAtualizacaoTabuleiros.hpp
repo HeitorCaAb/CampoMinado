@@ -1,3 +1,6 @@
 int leituraTabuleiros();
-void atualizarTabuleiroVisivel(char tabuleiroSecreto[5][5], char tabuleiroVisivel[5][5], 
+void parteSecreto();
+void parteVisivel();
+void geracaoTabuleiroVisivel();
+void atualizarTabuleiroVisivel(char tabuleiroSecreto[][100], char tabuleiroVisivel[][100], 
     int lin, int col);

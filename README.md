@@ -18,3 +18,4 @@
 
 - Limitações ou Decisões Relevantes:
   <br>
+  Nota: atualmente suporta apenas campos quadrados

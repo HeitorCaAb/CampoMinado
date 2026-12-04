@@ -1,1 +1,1 @@
-int checaComprimentoTabuleiro();
+int tamanhoTabuleiro();

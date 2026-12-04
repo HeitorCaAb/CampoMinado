@@ -3,7 +3,7 @@
 
 using namespace std;
 
-int checaComprimentoTabuleiro(){
+int tamanhoTabuleiro(){
     fstream file("tabuleiroSecreto.txt");
         if(!file.is_open())
             exit(1);

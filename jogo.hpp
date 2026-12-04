@@ -1,4 +1,10 @@
+void opcaoVitoriaSelecionada(char opcaoV);
+void opcaoDerrotaSelecionada(char opcaoD);
+void selecaoVitoria();
+void selecaoDerrota();
+void Derrota();
+void opcaoRevelar(char matrizSecreta[][100], char matrizVisivel[][100]);
 void jogoInicio();
-void rodada(char tabuleiroSecreto[][100], char tabuleiroVisivel[][100]);
-void Derrota (char tabuleiroVisivel[][100]);
-bool verificaVitoria(char tabuleiroVisivel[][100]);
+void rodada(char matrizSecreta[][100], char matrizVisivel[][100]);
+void Derrota (char matrizVisivel[][100]);
+bool verificaVitoria(char matrizVisivel[][100]);

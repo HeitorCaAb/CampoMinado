@@ -11,57 +11,61 @@ void jogoInicio () {
     leituraTabuleiros();
 }
 
-//Implementação da lógica das rodadas do jogo
-/*Esta função deve imprimir o tabuleiro, guardando as ações do jogador, chamando as funções 
-de checagem de resultado e de atualização dos tabuleiros*/  
-void rodada(char tabuleiroSecreto[][100], char tabuleiroVisivel[][100]) {
-    //define tamanho do tabuleiro e coloca o valor em TAM
-    int TAM=checaComprimentoTabuleiro();
-    int lin;
-    int col;
-    for (int i = 0; i < TAM; i++) {
-        for (int j = 0; j < (2*TAM-1); j++) {
-            cout << tabuleiroVisivel[i][j] << " ";
-        }
+void rodada(char matrizSecreta[][100], char matrizVisivel[][100]) {
+    int TAM=tamanhoTabuleiro();
+        for (int i = 0; i < TAM; i++) {
+            for (int j = 0; j < (2*TAM-1); j++) {
+                cout << matrizVisivel[i][j] << " ";
+            }
         cout << endl;
-    }
+        }
     cout << endl << endl;
-    
-    //checagem de vitória do jogador
-    if (verificaVitoria(tabuleiroVisivel)) {
-        cout << "Parabéns! Você venceu!" << endl;
-        cout << "Digite 1 para jogar novamente" << endl;
-        cout << "Digite qualquer outra tecla para voltar ao menu principal" << endl;
-        char opcaoVitoria;
-        cin >> opcaoVitoria;
+    if (verificaVitoria(matrizVisivel)) 
+    selecaoVitoria();
+    else
+    opcaoRevelar(matrizSecreta,matrizVisivel);
+}
 
-        switch (opcaoVitoria) {
+void selecaoVitoria(){
+    cout << "Parabéns! Você venceu!" << endl;
+    cout << "Digite 1 para jogar novamente" << endl;
+    cout << "Digite qualquer outra tecla para voltar ao menu principal" << endl;
+    char opcaoV;
+    cin >> opcaoV;
+    opcaoVitoriaSelecionada(opcaoV);
+}
+
+void opcaoVitoriaSelecionada(char opcaoV){
+        switch (opcaoV) {
             case '1':
                 jogoInicio();
                 break;
-
             default:
                 Menu();
                 break;
         }
-    }
+}
 
-    //Solicitação de entrada do jogador para revelar uma posição do tabuleiro
+void opcaoRevelar(char matrizSecreta[][100], char matrizVisivel[][100]){
+    int TAM=tamanhoTabuleiro();
+    int lin;int col;
     do {
         cout << "Digite a linha e a coluna que deseja revelar (1-"<<TAM<<"): ";
         cin >> lin >> col;
-    } while (lin < 1 || lin > TAM || col < 1 || col > TAM || 
-    tabuleiroVisivel[lin-1][col-1] != '.' && tabuleiroVisivel[lin-1][col-1] != 'B');
-
-    atualizarTabuleiroVisivel(tabuleiroSecreto, tabuleiroVisivel, lin, col);
+    } while (lin < 1||
+            lin>TAM||
+            col<1||
+            col>TAM||
+            matrizVisivel[lin-1][col-1]!='.'&&
+            matrizVisivel[lin-1][col-1]!='B');
+    atualizarTabuleiroVisivel(matrizSecreta, matrizVisivel, lin, col);
 }
-//Função que verifica se o jogador venceu, ou seja, se todas as casas sem bomba foram reveladas
-bool verificaVitoria(char tabuleiroVisivel[][100]) {
-    //define tamanho do tabuleiro e coloca o valor em TAM
-    int TAM=checaComprimentoTabuleiro();
+
+bool verificaVitoria(char matrizVisivel[][100]) {
+    int TAM=tamanhoTabuleiro();
     for (int i = 0; i < TAM; i++) {
         for (int j = 0; j < TAM; j++) {
-            if (tabuleiroVisivel[i][j] == '.') {
+            if (matrizVisivel[i][j] == '.') {
                 return false;
             }
         }
@@ -69,26 +73,30 @@ bool verificaVitoria(char tabuleiroVisivel[][100]) {
     return true;
 }
 
-//Função que é chamada quando uma bomba é revelada e o jogador perde a partida
-void Derrota (char tabuleiroVisivel[][100]) {
-   //define tamanho do tabuleiro e coloca o valor em TAM
-    int TAM=checaComprimentoTabuleiro();
+void Derrota (char matrizVisivel[][100]) {
+    int TAM=tamanhoTabuleiro();
     for (int i = 0; i < TAM; i++) {
         for (int j = 0; j < TAM; j++) {
-            cout << tabuleiroVisivel[i][j] << " ";
+            cout << matrizVisivel[i][j] << " ";
         }
         cout << endl;
     }
-    cout << endl << endl;   
-    
+    cout << endl << endl;
+    selecaoDerrota();
+}
+
+void selecaoDerrota(){
     cout << "Você acertou uma bomba!" << endl;
     cout << "VOCÊ PERDEU!" << endl << endl;
     cout << "Digite 1 para jogar novamente" << endl;
     cout << "Digite qualquer outra tecla para voltar ao menu principal" << endl;
-    char Opcaoderrota;
-    cin >> Opcaoderrota;
+    char opcaoD;
+    cin >> opcaoD;
+    opcaoDerrotaSelecionada(opcaoD);
+}
 
-    switch (Opcaoderrota) {
+void opcaoDerrotaSelecionada(char opcaoD){
+    switch (opcaoD) {
         case '1':
             jogoInicio();
             break;

@@ -8,18 +8,18 @@
 using namespace std;
 
 void ApagaConteudoTXT(){
-    ofstream file("tabuleiroSecreto.txt");
-    if (!file.is_open()){
+    ofstream txtSecreto("tabuleiroSecreto.txt");
+    if (!txtSecreto.is_open()){
             cout<<"falha na abertura do arquivo!";
             exit(1);
         }
-    file<<"";
-    file.close();
+    txtSecreto<<"";
+    txtSecreto.close();
 }
 
 void GeraCampo(int tamanho,int chanceSeguro){
-    ofstream file("tabuleiroSecreto.txt");
-        if (!file.is_open()){
+    ofstream txtSecreto("tabuleiroSecreto.txt");
+        if (!txtSecreto.is_open()){
             cout<<"falha na abertura do arquivo!";
             exit(1);
         }
@@ -27,15 +27,15 @@ void GeraCampo(int tamanho,int chanceSeguro){
             for(int i=0;i<tamanho;i++){
                 for(int j=0;j<tamanho;j++){
                     if(rand()%101>chanceSeguro){
-                        file.put('B');file.put(' ');
+                        txtSecreto.put('B');txtSecreto.put(' ');
                     }
                     else{
-                        file.put('.');file.put(' ');
+                        txtSecreto.put('.');txtSecreto.put(' ');
                     }
         }
-    file<<endl;
+    txtSecreto<<endl;
     }
-file.close();
+    txtSecreto.close();
     jogoInicio();
 }
 

@@ -4,16 +4,16 @@
 using namespace std;
 
 int tamanhoTabuleiro(){
-    fstream file("tabuleiroSecreto.txt");
-        if(!file.is_open())
+    fstream txtSecreto("tabuleiroSecreto.txt");
+        if(!txtSecreto.is_open())
             exit(1);
-    char umaLinha[100];
-    int tamanhoRealLado=0;
-    file.get(umaLinha,100);
-    for(int i=0;umaLinha[i]=='.'||umaLinha[i]=='B'||umaLinha[i]==' ';i++){
-        if(umaLinha[i]=='.'||umaLinha[i]=='B')
-            tamanhoRealLado++;
+    char umaLinhaDoTXT[100];
+    int numeroDeCaracteresDescontandoEspaco=0;
+    txtSecreto.get(umaLinhaDoTXT,100);
+    for(int i=0;umaLinhaDoTXT[i]=='.'||umaLinhaDoTXT[i]=='B'||umaLinhaDoTXT[i]==' ';i++){
+        if(umaLinhaDoTXT[i]=='.'||umaLinhaDoTXT[i]=='B')
+            numeroDeCaracteresDescontandoEspaco++;
     }
-    file.close();
-    return tamanhoRealLado;
+    txtSecreto.close();
+    return numeroDeCaracteresDescontandoEspaco;
 }

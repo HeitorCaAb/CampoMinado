@@ -20,7 +20,7 @@ void rodada(char matrizSecreta[][100], char matrizVisivel[][100]) {
         cout << endl;
         }
     cout << endl << endl;
-    if (verificaVitoria(matrizVisivel)) 
+    if (verificaVitoria(matrizSecreta, matrizVisivel)) 
     selecaoVitoria();
     else
     opcaoRevelar(matrizSecreta,matrizVisivel);
@@ -48,24 +48,28 @@ void opcaoVitoriaSelecionada(char opcaoV){
 
 void opcaoRevelar(char matrizSecreta[][100], char matrizVisivel[][100]){
     int TAM=tamanhoTabuleiro();
-    int lin;int col;
+    int lin, col;
+    bool invalido;
     do {
         cout << "Digite a linha e a coluna que deseja revelar (1-"<<TAM<<"): ";
-        cin >> lin >> col;
-    } while (lin < 1||
-            lin>TAM||
-            col<1||
-            col>TAM||
-            matrizVisivel[lin-1][col-1]!='.'&&
-            matrizVisivel[lin-1][col-1]!='B');
+        if(!(cin >> lin >> col)){
+            cin.clear();
+            cin.ignore(1000, '\n');
+            lin = 0; col = 0;
+        }
+        invalido = lin < col || lin > TAM || col < 1 || col > TAM || 
+        matrizVisivel[lin-1][col-1]!='.';
+
+    } while (invalido);
+           
     atualizarTabuleiroVisivel(matrizSecreta, matrizVisivel, lin, col);
 }
 
-bool verificaVitoria(char matrizVisivel[][100]) {
+bool verificaVitoria(char matrizSecreta[][100], char matrizVisivel[][100]) {
     int TAM=tamanhoTabuleiro();
     for (int i = 0; i < TAM; i++) {
         for (int j = 0; j < TAM; j++) {
-            if (matrizVisivel[i][j] == '.') {
+            if (matrizSecreta[i][j] != 'B' && matrizVisivel[i][j] == '.') {
                 return false;
             }
         }

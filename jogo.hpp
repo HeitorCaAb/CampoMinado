@@ -7,4 +7,4 @@ void opcaoRevelar(char matrizSecreta[][100], char matrizVisivel[][100]);
 void jogoInicio();
 void rodada(char matrizSecreta[][100], char matrizVisivel[][100]);
 void Derrota (char matrizVisivel[][100]);
-bool verificaVitoria(char matrizVisivel[][100]);
+bool verificaVitoria(char matrizSecreta[][100], char matrizVisivel[][100]);

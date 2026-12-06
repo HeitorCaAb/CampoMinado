@@ -3,9 +3,6 @@
 #include "jogo.hpp"
 #include "menu.hpp"
 #include "campoAleatorio.hpp"
-#include "campoAleatorio.cpp"
-#include "jogo.hpp"
-#include "jogo.cpp"
 
 using namespace std;
 

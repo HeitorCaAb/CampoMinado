@@ -10,28 +10,28 @@ using namespace std;
 void ApagaConteudoTXT(){
     ofstream txtSecreto("tabuleiroSecreto.txt");
     if (!txtSecreto.is_open()){
-            cout<<"falha na abertura do arquivo!";
-            exit(1);
-        }
+        cout<<"falha na abertura do arquivo!";
+        exit(1);
+    }
     txtSecreto<<"";
     txtSecreto.close();
 }
 
 void GeraCampo(int tamanho,int chanceSeguro){
     ofstream txtSecreto("tabuleiroSecreto.txt");
-        if (!txtSecreto.is_open()){
-            cout<<"falha na abertura do arquivo!";
-            exit(1);
-        }
-        srand(time(nullptr));
-            for(int i=0;i<tamanho;i++){
-                for(int j=0;j<tamanho;j++){
-                    if(rand()%101>chanceSeguro){
-                        txtSecreto.put('B');txtSecreto.put(' ');
-                    }
-                    else{
-                        txtSecreto.put('.');txtSecreto.put(' ');
-                    }
+    if (!txtSecreto.is_open()){
+        cout<<"falha na abertura do arquivo!";
+        exit(1);
+    }
+    srand(time(nullptr));
+    for(int i=0;i<tamanho;i++){
+        for(int j=0;j<tamanho;j++){
+            if(rand()%101>chanceSeguro){
+                txtSecreto.put('B');txtSecreto.put(' ');
+            }
+            else{
+                txtSecreto.put('.');txtSecreto.put(' ');
+            }
         }
     txtSecreto<<endl;
     }
@@ -61,20 +61,24 @@ void ProcessamentoDificuldade(int dificuldade){
 }
 
 void SelecaoDificuldade(){
-    int opcaoD;
+    int opcaoDif;
     do{
         cout<<"Escolha uma dificuldade válida:\n";
-        cin>>opcaoD;
+        cin>>opcaoDif;
         cout<<"\n";
+        if (opcaoDif<1||opcaoDif>10)
+        {
+            cout << "DIFICULDADE INVÁLIDA!" << endl << endl;
+        }
     }
-    while(opcaoD<1||opcaoD>10);
+    while(opcaoDif<1||opcaoDif>10);
     ApagaConteudoTXT();
-    ProcessamentoDificuldade(opcaoD);
+    ProcessamentoDificuldade(opcaoDif);
 }
 
 void MenuSelecaoDificuldade(){
     system("clear");
-    cout<<"NOTA: O CAMPO EM 'tabuleiro.txt' SERA APAGADO\n"
+    cout<<"NOTA: O CAMPO EM 'tabuleiroSecreto.txt' SERÁ APAGADO\n"
     <<"Insira a dificuldade desejada: (de 1 a 10)\n";
     SelecaoDificuldade();
 }

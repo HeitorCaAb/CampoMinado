@@ -1,7 +1,7 @@
-void GeraCampo();
+void GeraCampo(int tamanho,int chanceSeguro);
 void MenuSelecaoDificuldade();
 void SelecaoDificuldade();
-void ProcessamentoDificuldade();
+void ProcessamentoDificuldade(int dificuldade);
 void ApagaConteudoTXT();
-int ProcessoTamanho();
-int ProcessoChanceSeguro();
+int ProcessoTamanho(int dificuldade);
+int ProcessoChanceSeguro(int dificuldade);

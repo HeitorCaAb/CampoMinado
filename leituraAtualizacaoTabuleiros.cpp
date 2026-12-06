@@ -2,45 +2,46 @@
 #include <fstream>
 #include "jogo.hpp"
 #include "leituraAtualizacaoTabuleiros.hpp"
-#include "checagemLadoTabuleiro.hpp"
-#include "checagemLadoTabuleiro.cpp"
+#include "checagemTamanhoTabuleiro.hpp"
+
 
 using namespace std;
 
 void geracaoTabuleiroVisivel(){
     int TAM=tamanhoTabuleiro();
     ofstream txtVisivel("tabuleiroVisivel.txt");
-        if (!txtVisivel.is_open()){
-            cout<<"falha na abertura do arquivo!";
-            exit(1);
+    if (!txtVisivel.is_open()){
+        cout<<"falha na abertura do arquivo!";
+        exit(1);
+    }
+    for(int i=0;i<TAM;i++){
+        for(int j=0;j<TAM;j++){
+            txtVisivel.put('.');txtVisivel.put(' ');
         }
-            for(int i=0;i<TAM;i++){
-                for(int j=0;j<TAM;j++){
-                        txtVisivel.put('.');txtVisivel.put(' ');
-                    }
-            txtVisivel<<endl;
-            }
-        txtVisivel.close();
+        txtVisivel<<endl;
+    }
+    txtVisivel.close();
 }
 
 void txtSecretoParaMatrizSecreta(char matrizSecreta[][100]){
     int TAM=tamanhoTabuleiro();
     ifstream txtSecreto ("tabuleiroSecreto.txt");
-        if (!txtSecreto.is_open()) {
-            cout << "Nao foi possivel abrir o arquivo.\n";
-            exit(1);
-        }
+    if (!txtSecreto.is_open()) {
+        cout << "Nao foi possivel abrir o arquivo.\n";
+        exit(1);
+    }
     string linhaDaMatriz;int i = 0;
     while (getline(txtSecreto, linhaDaMatriz) && i < TAM)
     { 
-    int col = 0;
+        int col = 0;
+        //(2*TAM-1): quantidade de peças na linha + os espaços entre elas.
         for (int j = 0; j < (2*TAM-1) && col < TAM; j++){
             if (linhaDaMatriz [j] != ' ' ){
                 matrizSecreta[i][col] = linhaDaMatriz[j];
                 col++;
             }             
         } 
-    i++;          
+        i++;          
     }
     txtSecreto.close();
 }
@@ -48,21 +49,21 @@ void txtSecretoParaMatrizSecreta(char matrizSecreta[][100]){
 void txtVisivelParaMatrizVisivel(char matrizVisivel[][100]){
     int TAM=tamanhoTabuleiro();
     ifstream arquivoVisivel ("tabuleiroVisivel.txt");
-        if (!arquivoVisivel.is_open()) {
+    if (!arquivoVisivel.is_open()) {
         cout << "Nao foi possivel abrir o arquivo.\n";
         exit(1);
-        }
+    }
     string linhaDaMatriz;int i = 0;
     while (getline(arquivoVisivel, linhaDaMatriz) && i < TAM)
     { 
-    int col = 0;
+        int col = 0;
         for (int j = 0; j < (2*TAM-1) && col < TAM; j++){
             if (linhaDaMatriz [j] != ' ' ){
                 matrizVisivel[i][col] = linhaDaMatriz[j];
                 col++;
             }             
         } 
-    i++;          
+        i++;          
     }
     arquivoVisivel.close();
 }
@@ -82,10 +83,10 @@ int contaBombasVizinhas(char matrizSecreta[][100],int lin, int col){
     int total = 0;
     for (int i = lin -1;i <= lin+1;i++){
         for (int j = col -1;j <= col+1 ;j++){
-        if(i>=0 && i<TAM && j>=0 && j<TAM && !(i==lin && j == col) && matrizSecreta[i][j]=='B'){
-            total++;
-        }
-    } 
+            if(i>=0 && i<TAM && j>=0 && j<TAM && !(i==lin && j == col) && matrizSecreta[i][j]=='B'){
+                total++;
+            }
+        } 
     }
     return total;
 }
@@ -102,3 +103,4 @@ int lin, int col){
         rodada(matrizSecreta, matrizVisivel);
     }
 }
+

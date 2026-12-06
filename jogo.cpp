@@ -2,8 +2,7 @@
 #include "leituraAtualizacaoTabuleiros.hpp"
 #include "jogo.hpp"
 #include "menu.hpp"
-#include "leituraAtualizacaoTabuleiros.cpp"
-#include "checagemLadoTabuleiro.hpp"
+#include "checagemTamanhoTabuleiro.hpp"
 
 using namespace std;
 
@@ -14,7 +13,7 @@ void jogoInicio () {
 void rodada(char matrizSecreta[][100], char matrizVisivel[][100]) {
     int TAM=tamanhoTabuleiro();
         for (int i = 0; i < TAM; i++) {
-            for (int j = 0; j < (2*TAM-1); j++) {
+            for (int j = 0; j < TAM; j++) {
                 cout << matrizVisivel[i][j] << " ";
             }
         cout << endl;
@@ -51,14 +50,21 @@ void opcaoRevelar(char matrizSecreta[][100], char matrizVisivel[][100]){
     int lin, col;
     bool invalido;
     do {
-        cout << "Digite a linha e a coluna que deseja revelar (1-"<<TAM<<"): ";
+        cout << "Digite a linha e a coluna que deseja revelar (1-"<<TAM<<"): " << endl;
         if(!(cin >> lin >> col)){
             cin.clear();
             cin.ignore(1000, '\n');
             lin = 0; col = 0;
         }
-        invalido = lin < col || lin > TAM || col < 1 || col > TAM || 
+        invalido = lin < 1 || lin > TAM || col < 1 || col > TAM || 
         matrizVisivel[lin-1][col-1]!='.';
+
+        cout << endl;
+
+        if (invalido)
+        {
+            cout << "COMBINAÇÃO INVÁLIDA!" << endl << endl;
+        }
 
     } while (invalido);
            

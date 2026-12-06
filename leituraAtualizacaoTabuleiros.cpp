@@ -77,7 +77,28 @@ int leituraTabuleiros(){
     return 0;
 }
 
+int contaBombasVizinhas(char matrizSecreta[][100],int lin, int col){
+    int TAM = tamanhoTabuleiro();
+    int total = 0;
+    for (int i = lin -1;i <= lin+1;i++){
+        for (int j = col -1;j <= col+1 ;j++){
+        if(i>=0 && i<TAM && j>=0 && j<TAM && !(i==lin && j == col) && matrizSecreta[i][j]=='B'){
+            total++;
+        }
+    } 
+    }
+    return total;
+}
+
 void atualizarTabuleiroVisivel(char matrizSecreta[][100], char matrizVisivel[][100],
-int lin, int col) {
-    
+int lin, int col){
+    int i = lin- 1,j = col-1;
+    if(matrizSecreta[i][j]=='B'){
+        matrizVisivel[i][j]='B';
+        Derrota(matrizVisivel);
+    }
+    else{
+        matrizVisivel[i][j]='0'+ contaBombasVizinhas(matrizSecreta, i, j);
+        rodada(matrizSecreta, matrizVisivel);
+    }
 }

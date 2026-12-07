@@ -14,13 +14,7 @@ void jogoInicio () {
 
 void rodada(char matrizSecreta[][100], char matrizVisivel[][100]) {
     int TAM=tamanhoTabuleiro();
-    cout << "  ";
-    for (int k = 1; k <= TAM; k++) {
-        cout << k << " ";
-    }
-    cout << endl;
     for (int i = 0; i < TAM; i++) {
-        cout << i + 1 << " ";
         for (int j = 0; j < TAM; j++) {
             cout << matrizVisivel[i][j] << " ";
         }
@@ -69,9 +63,13 @@ void opcaoRevelar(char matrizSecreta[][100], char matrizVisivel[][100]){
 
         cout << endl;
 
-        if (invalido)
+        if (lin < 1 || lin > TAM || col < 1 || col > TAM)
         {
-            cout << "COMBINAÇÃO INVÁLIDA!" << endl << endl;
+            cout << "POSIÇÃO FORA DOS LIMITES!" << endl << endl;
+        }
+        else if (matrizVisivel[lin-1][col-1]!='.')
+        {
+            cout << "POSIÇÃO JÁ REVELADA!" << endl << endl;
         }
 
     } while (invalido);
@@ -93,13 +91,7 @@ bool verificaVitoria(char matrizSecreta[][100], char matrizVisivel[][100]) {
 
 void Derrota (char matrizVisivel[][100]) {
     int TAM=tamanhoTabuleiro();
-    cout << "  ";
-    for (int k = 1; k <= TAM; k++) {
-        cout << k << " ";
-    }
-    cout << endl;
     for (int i = 0; i < TAM; i++) {
-        cout << i + 1 << " ";
         for (int j = 0; j < TAM; j++) {
             cout << matrizVisivel[i][j] << " ";
         }

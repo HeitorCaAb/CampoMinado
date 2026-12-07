@@ -4,7 +4,6 @@
 #include "menu.hpp"
 #include "checagemTamanhoTabuleiro.hpp"
 #include "campoAleatorio.hpp"
-#include <iomanip>
 
 using namespace std;
 

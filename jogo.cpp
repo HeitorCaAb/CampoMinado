@@ -3,6 +3,8 @@
 #include "jogo.hpp"
 #include "menu.hpp"
 #include "checagemTamanhoTabuleiro.hpp"
+#include "campoAleatorio.hpp"
+#include <iomanip>
 
 using namespace std;
 
@@ -12,12 +14,18 @@ void jogoInicio () {
 
 void rodada(char matrizSecreta[][100], char matrizVisivel[][100]) {
     int TAM=tamanhoTabuleiro();
-        for (int i = 0; i < TAM; i++) {
-            for (int j = 0; j < TAM; j++) {
-                cout << matrizVisivel[i][j] << " ";
-            }
-        cout << endl;
+    cout << "  ";
+    for (int k = 1; k <= TAM; k++) {
+        cout << k << " ";
+    }
+    cout << endl;
+    for (int i = 0; i < TAM; i++) {
+        cout << i + 1 << " ";
+        for (int j = 0; j < TAM; j++) {
+            cout << matrizVisivel[i][j] << " ";
         }
+        cout << endl;
+    }
     cout << endl << endl;
     if (verificaVitoria(matrizSecreta, matrizVisivel)) 
     selecaoVitoria();
@@ -37,7 +45,7 @@ void selecaoVitoria(){
 void opcaoVitoriaSelecionada(char opcaoV){
         switch (opcaoV) {
             case '1':
-                jogoInicio();
+                MenuSelecaoDificuldade();
                 break;
             default:
                 Menu();
@@ -85,7 +93,13 @@ bool verificaVitoria(char matrizSecreta[][100], char matrizVisivel[][100]) {
 
 void Derrota (char matrizVisivel[][100]) {
     int TAM=tamanhoTabuleiro();
+    cout << "  ";
+    for (int k = 1; k <= TAM; k++) {
+        cout << k << " ";
+    }
+    cout << endl;
     for (int i = 0; i < TAM; i++) {
+        cout << i + 1 << " ";
         for (int j = 0; j < TAM; j++) {
             cout << matrizVisivel[i][j] << " ";
         }
@@ -108,7 +122,7 @@ void selecaoDerrota(){
 void opcaoDerrotaSelecionada(char opcaoD){
     switch (opcaoD) {
         case '1':
-            jogoInicio();
+            MenuSelecaoDificuldade();
             break;
 
         default:

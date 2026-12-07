@@ -1,6 +1,5 @@
 #include <iostream>
 #include <cstdlib>
-#include "jogo.hpp"
 #include "menu.hpp"
 #include "campoAleatorio.hpp"
 
@@ -10,9 +9,8 @@ void Menu(){
     system("clear");
     cout<<"\nCAMPO MINADO\n\n"
     <<"Digite '0' para ajuda\n"
-    <<"Digite '1' para o jogo em tabuleiro.txt\n"
-    <<"Digite '2' para selecionar a dificuldade e gerar um novo jogo\n"
-    <<"Digite '3' para encerrar o programa\n";
+    <<"Digite '1' para iniciar o jogo\n"
+    <<"Digite '2' para encerrar o programa\n";
     selecaoMenu();
 }
 
@@ -22,13 +20,11 @@ void opcaoMenuSelecionada(char opcaoM){
             Ajuda();
             break;
         case('1'):
-            jogoInicio();
-            break;
-        case('2'):
             MenuSelecaoDificuldade();
             break;
-        default:
+        case('2'):
             exit(0);
+            break;
     }
 }
 
@@ -38,8 +34,11 @@ void selecaoMenu(){
         cout<<"Escolha uma opção válida:\n";
         cin>>opcaoM;
         cout<<"\n";
+        if (opcaoM<'0'||opcaoM>'2'){
+            cout<<"OPÇÃO INVÁLIDA!\n\n";
+        }
     }
-    while('0'>opcaoM||opcaoM>'3');
+    while('0'>opcaoM||opcaoM>'2');
     opcaoMenuSelecionada(opcaoM);
 }
 
@@ -73,39 +72,31 @@ void selecaoAjuda(){
 
 void imprimeComoFunciona(){
     system("clear");
-    cout<<"\nESSA TELA VAI PERSISTIR POR 50s\n"
-    <<"\nCOMO FUNCIONA O CAMPO MINADO?\n\n"
-    <<"O objetivo do campo minado é revelar o campo sem que seja revelada uma bomba."
-    <<"\nPara isso o jogo lhe dá 3 movimentos:"
-    <<"\nRevelar uma peça,"
-    <<"\nColocar uma bandeira em uma casa vazia,"
-    <<"\nOu retirar uma bandeira."
-    <<"\nCada peça revelada contem um número, está vazia ou contem uma bomba"
-    <<"\nO número em uma peça representa o número total de casas adjacentes a ela que contem uma bomba,"
+    char retorno1;
+    cout<<"\nCOMO FUNCIONA O CAMPO MINADO?\n\n"
+    <<" - O objetivo do campo minado é revelar o campo sem que seja revelada uma bomba."
+    <<"\n\n - Revele peças ao se movimentar pelo campo, tendo cuidado para não revelar uma bomba!"
+    <<"\n\n - Cada peça revelada contém um número ou uma bomba."
+    <<"\n\n - O número em uma peça representa o número total de casas adjacentes a ela que contêm uma bomba,"
     <<"\n(sendo essas: diagonais e retas, ou seja uma área 3x3 com a peça em seu centro.)"
-    <<"\nSendo assim, peças vazias tem todas as suas peças adjacentes livres de bombas!"
-    <<"\nDessa maneira cabe ao jogador manter notas de todas as possiveis bombas,"
-    <<"\ne por processo eliminatório revelar o campo!\n";
-    system("sleep 50");
+    <<"\n\n - Sendo assim, peças com o número zero tem todas as suas casas adjacentes livres de bombas!"
+    <<"\n\n - Dessa maneira cabe ao jogador manter notas de todas as possíveis bombas,"
+    <<"\ne por processo eliminatório revelar o campo!\n\n"
+    <<"Aperte qualquer tecla para voltar ao menu de ajuda\n";
+    cin>>retorno1;
     Ajuda();
 }
 
 void imprimeComoJogar(){
     system("clear");
-    cout<<"\nESSA TELA VAI PERSISTIR POR 50s\n"
-    <<"\nCOMO JOGAR:\n\n"
+    char retorno2; 
+    cout<<"\nCOMO JOGAR:\n\n"
     <<"Interagindo com o campo:"
-    <<"\ninsira a coluna (da esquerda para a direita) e a linha (de cima para baixo) nessa ordem"
-    <<"Revelando uma peça:"
-    <<"\ninsira a letra minúscula 'r' antes de digitar a coordenada que deseja interagir com"
-    <<" seguindo a regra de interação."
-    <<"\nColocando uma bandeira:"
-    <<"\ninsira a letra minúscula 'b' antes de digitar a coordenada que deseja interagir com"
-    <<" seguindo a regra de interação."
-    <<"\nRemovendo uma bandeira:"
-    <<"\ninsira a letra minúscula 'x' antes de digitar a coordenada que deseja interagir com"
-    <<" seguindo a regra de interação.";
-    system("sleep 50");
+    <<"\n\n - Insira a linha (de cima para baixo) e a coluna (da esquerda para a direita) nessa ordem,"
+    <<" revelando uma peça."
+    <<"\n\n - Insira coordenadas válidas, ou seja, que estejam dentro do campo e de seu tamanho."
+    <<"\n\n - É necessário escolher uma dificuldade de 1 a 10 antes de cada jogo.\n\n"
+    <<"Aperte qualquer tecla para voltar ao menu de ajuda\n";
+    cin>>retorno2;
     Ajuda();
-    //as letras podem ser trocadas livremente
 }
